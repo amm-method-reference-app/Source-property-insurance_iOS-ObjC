@@ -1,0 +1,17 @@
+# Generated demo credentials (plaintext passwords) - never commit.
+scripts/out/
+
+# Local databases created by the app or by test runs.
+*.sqlite
+*.sqlite-journal
+
+# Xcode / build output.
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# macOS.
+.DS_Store
+
+# Resources/seed.sql is intentionally NOT ignored: it is synthetic data and holds only PBKDF2 hashes.

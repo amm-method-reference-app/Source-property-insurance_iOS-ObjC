@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Token usage and time - Property Insurance iOS Objective-C</title>
+<style>
+body { font-family: Segoe UI, Arial, sans-serif; max-width: 860px; margin: 24px auto; padding: 0 16px; color: #1b1b1b; line-height: 1.45; }
+h1 { font-size: 1.5em; } h2 { font-size: 1.15em; margin-top: 1.5em; border-bottom: 1px solid #ccc; padding-bottom: 4px; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0; } th, td { border: 1px solid #bbb; padding: 5px 8px; text-align: left; }
+th { background: #eef1f5; }
+.banner { background: #fff4d6; border: 1px solid #e0b84c; padding: 10px 14px; }
+</style>
+</head>
+<body>
+<h1>Token usage and time</h1>
+<div class="banner"><strong>Whole-task telemetry is unavailable.</strong> This session has no tool that reports total tokens or elapsed time for the main conversation, and the first Core/Security/App agent's usage was not captured. The figures below are the only ones the harness reported, and they are partial. Nothing here is estimated or invented.</div>
+
+<h2>Reported by the harness for five finished sub-agents</h2>
+<p>The harness's completion notices give a <code>subagent_tokens</code> count and a duration per agent. It does not say whether the token count is input, output or both, so treat it as an unlabelled total.</p>
+<table>
+<tr><th>Agent task</th><th>Tokens reported</th><th>Duration reported</th></tr>
+<tr><td>Documents, workflow, reports, jobs, seeder</td><td>64,267</td><td>2,066,512 ms (34 min 27 s)</td></tr>
+<tr><td>Customer, rating, policy, underwriting</td><td>41,157</td><td>2,103,868 ms (35 min 4 s)</td></tr>
+<tr><td>Claims, billing, reinsurance</td><td>49,878</td><td>2,204,496 ms (36 min 44 s)</td></tr>
+<tr><td>Node tooling and seed generator</td><td>93,840</td><td>2,693,834 ms (44 min 54 s)</td></tr>
+<tr><td>UIKit screens</td><td>129,708</td><td>4,606,231 ms (76 min 46 s)</td></tr>
+<tr><td><strong>Sum of the five token counts</strong></td><td><strong>378,850</strong></td><td>Not summed: the agents overlapped in time</td></tr>
+</table>
+
+<h2>Not available</h2>
+<table>
+<tr><th>Item</th><th>Status</th></tr>
+<tr><td>Main conversation tokens (input, output, cache)</td><td>Unavailable</td></tr>
+<tr><td>Core / Security / App agent tokens and duration</td><td>Not captured</td></tr>
+<tr><td>Total wall-clock time for the task</td><td>Unavailable; the session spanned at least two calendar days (2026-12-21 and 2026-12-22) and the start time was not recorded</td></tr>
+<tr><td>Cost in currency</td><td>Unavailable</td></tr>
+</table>
+<p>Web research (direct page fetches) was done in the main conversation; its token share is part of the unavailable main-conversation figure.</p>
+</body>
+</html>

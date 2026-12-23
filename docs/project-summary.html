@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Property Insurance iOS Objective-C - project summary</title>
+<style>
+body { font-family: Segoe UI, Arial, sans-serif; max-width: 960px; margin: 24px auto; padding: 0 16px; color: #1b1b1b; line-height: 1.45; }
+h1 { font-size: 1.6em; } h2 { font-size: 1.2em; margin-top: 1.6em; border-bottom: 1px solid #ccc; padding-bottom: 4px; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0; } th, td { border: 1px solid #bbb; padding: 5px 8px; text-align: left; vertical-align: top; }
+th { background: #eef1f5; }
+.banner { background: #fff4d6; border: 1px solid #e0b84c; padding: 10px 14px; }
+.ok { color: #14663a; font-weight: 600; } .no { color: #8a1f1f; font-weight: 600; } .st { color: #7a5200; font-weight: 600; }
+code { background: #f1f1f1; padding: 1px 4px; }
+</style>
+</head>
+<body>
+<h1>Property Insurance Management - iOS Objective-C / UIKit (UI-M061)</h1>
+<p>Synthetic, non-production training application. Folder: <code>Source-property-insurance_iOS-ObjC</code>. Nothing is committed (not a git repository). Final run: 2026-12-22.</p>
+
+<div class="banner"><strong>The Objective-C code, the Xcode project and the XCTest suite have never been compiled or run.</strong> This host is Windows 11 with no Xcode, clang, iOS SDK or simulator. Only the SQL (through SQLite, by Node.js) and text-based static analysis were executed.</div>
+
+<h2>Profile</h2>
+<table>
+<tr><th>Item</th><th>Value</th></tr>
+<tr><td>Language / UI</td><td>Objective-C with ARC; UIKit built in code (no storyboards or xibs)</td></tr>
+<tr><td>Era profile</td><td>2008-2017; Xcode 8.3.3 (2017-06-05), iOS 10.3.1 SDK, deployment target iOS 9.0</td></tr>
+<tr><td>Database</td><td>SQLite via the C API (<code>libsqlite3</code>), SQL limited to 3.8.10 features</td></tr>
+<tr><td>Security</td><td>PBKDF2-HMAC-SHA256 with per-user salt (20,000 iterations), lockout, session expiry, role matrix enforced in every service method, denials audited</td></tr>
+<tr><td>Money / dates</td><td>Integer cents; <code>YYYY-MM-DD</code> text dates</td></tr>
+<tr><td>Not built</td><td>The migration column (SwiftUI, Jetpack Compose, Kotlin Multiplatform)</td></tr>
+</table>
+
+<h2>Results</h2>
+<table>
+<tr><th>Check</th><th>Label</th><th>Result</th></tr>
+<tr><td><code>db-check.js</code></td><td class="ok">Verified by execution</td><td>55 passed, 0 failed</td></tr>
+<tr><td><code>schema-tests.js</code></td><td class="ok">Verified by execution</td><td>142 passed, 0 failed</td></tr>
+<tr><td><code>static-check.js</code> (88 Objective-C files)</td><td class="st">Statically checked</td><td>13 of 13 sections without failures (heuristic)</td></tr>
+<tr><td><code>check-env.ps1</code></td><td class="ok">Verified by execution</td><td>exit 0; iOS build reported as Not run</td></tr>
+<tr><td>Xcode build, both targets</td><td class="no">Not run</td><td>-</td></tr>
+<tr><td>339 XCTest methods (17 files)</td><td class="no">Not run</td><td>-</td></tr>
+<tr><td>Simulator / device, layout</td><td class="no">Not run</td><td>-</td></tr>
+</table>
+
+<h2>Size (<code>scripts/loc.js</code>, code lines = non-blank and not comment-only)</h2>
+<table>
+<tr><th>Group</th><th>Files</th><th>Code lines</th></tr>
+<tr><td>Objective-C application</td><td>69</td><td>7,991</td></tr>
+<tr><td>Objective-C tests</td><td>19</td><td>4,423</td></tr>
+<tr><td>Node tests</td><td>2</td><td>1,741</td></tr>
+<tr><td>Tooling scripts</td><td>4</td><td>2,937</td></tr>
+<tr><td>SQL (schema + seed)</td><td>2</td><td>2,403</td></tr>
+<tr><td>Plist / project config</td><td>3</td><td>1,418</td></tr>
+<tr><td>PowerShell</td><td>1</td><td>60</td></tr>
+<tr><td><strong>Application + tests</strong></td><td>90</td><td><strong>14,155</strong></td></tr>
+<tr><td><strong>Objective-C only (app + tests)</strong></td><td>88</td><td><strong>12,414</strong></td></tr>
+</table>
+<p>The 8,500-11,500 target was <strong>exceeded</strong> (12,414 Objective-C lines; 14,155 including Node tests). Nothing was trimmed or padded to fit.</p>
+
+<h2>Seed data (synthetic)</h2>
+<p>10 users, 100 customers, 130 properties, 150 policies (ACTIVE 106, CANCELLED 7, DECLINED 5, EXPIRED 8, QUOTED 10, REFERRED 8, RENEWED 6), 60 claims, 127 invoices, 147 payments, 207 cessions, 188 audit rows. Passwords exist only in the git-ignored <code>scripts/out/demo-credentials.txt</code>; no document contains one.</p>
+
+<h2>Main open items</h2>
+<ul>
+<li>First compile on a Mac will probably need a fix-up pass (warnings are errors).</li>
+<li><code>project.pbxproj</code> was generated from memory of the format and never opened in Xcode.</li>
+<li>Some screens take typed ids because the services expose no list API for them (see STATUS.md).</li>
+<li>Schema gaps are documented as <code>GAP:</code> tests; the service layer validates them.</li>
+</ul>
+<p>Research note: web search returned HTTP 400; version facts came from directly fetched Apple, Wikipedia and sqlite.org pages (see TECHNOLOGY_RESEARCH.md for unverified items).</p>
+</body>
+</html>
